@@ -8,6 +8,10 @@ on:
       - 'Dockerfile'
       - '.github/workflows/release.yml'
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
