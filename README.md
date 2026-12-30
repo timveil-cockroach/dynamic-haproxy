@@ -1,5 +1,8 @@
 # CockroachDB Dynamic HAProxy
 
+> [!NOTE]
+> This repository is archived and no longer maintained. The code and the last published Docker images remain available as-is.
+
 [![CI Build and Test](https://github.com/timveil-cockroach/dynamic-haproxy/actions/workflows/ci.yml/badge.svg)](https://github.com/timveil-cockroach/dynamic-haproxy/actions/workflows/ci.yml)
 [![Release Docker Image](https://github.com/timveil-cockroach/dynamic-haproxy/actions/workflows/release.yml/badge.svg)](https://github.com/timveil-cockroach/dynamic-haproxy/actions/workflows/release.yml)
 [![Docker Hub](https://img.shields.io/docker/pulls/timveil/dynamic-haproxy)](https://hub.docker.com/repository/docker/timveil/dynamic-haproxy)
@@ -120,7 +123,6 @@ docker run -d \
 Complete example for a 3-node CockroachDB cluster:
 
 ```yaml
-version: '3.8'
 services:
   crdb-0:
     hostname: crdb-0
@@ -405,56 +407,9 @@ docker run -e "NODES=..." \
 curl http://localhost:8081/ | grep -E "(Curr|Max|Total)"
 ```
 
-## 🤝 Contributing
-
-### Prerequisites
-
-- Docker and Docker Buildx
-- Basic knowledge of HAProxy configuration
-- Understanding of CockroachDB architecture
-
-### Development Workflow
-
-1. **Fork the repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/your-improvement
-   ```
-
-3. **Make your changes**
-   - Modify `docker-entrypoint.sh` for configuration logic
-   - Update `Dockerfile` for container improvements
-   - Add tests if applicable
-
-4. **Test your changes**
-   ```bash
-   # Build and test locally
-   docker build -t dynamic-haproxy-dev .
-   
-   # Test with sample configuration
-   docker run --rm -e "NODES=test1 test2" dynamic-haproxy-dev
-   ```
-
-5. **Submit a Pull Request**
-
-### Code Style
-
-- Use shellcheck for bash script validation
-- Follow Docker best practices
-- Include clear commit messages
-- Update documentation for user-facing changes
-
-### Reporting Issues
-
-When reporting bugs, please include:
-- Docker version and platform
-- Complete error messages and logs
-- Minimal reproduction case
-- Environment variable configuration used
-
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE).
 
 ## 🙏 Acknowledgments
 
@@ -465,5 +420,5 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 **Maintainer**: [Tim Veil](mailto:tjveil@gmail.com)  
-**Source**: [GitHub Repository](https://github.com/timveil/dynamic-haproxy)  
+**Source**: [GitHub Repository](https://github.com/timveil-cockroach/dynamic-haproxy)  
 **Docker Hub**: [timveil/dynamic-haproxy](https://hub.docker.com/r/timveil/dynamic-haproxy)

@@ -1,12 +1,12 @@
 # Use specific version tag for better reproducibility and security
-FROM haproxy:2.9-alpine
+FROM haproxy:3.2-alpine
 
 # Add metadata labels following OCI Image Format Specification
 LABEL maintainer="tjveil@gmail.com" \
       org.opencontainers.image.title="Dynamic HAProxy for CockroachDB" \
       org.opencontainers.image.description="HAProxy load balancer with dynamic configuration for CockroachDB clusters" \
       org.opencontainers.image.vendor="Tim Veil" \
-      org.opencontainers.image.source="https://github.com/timveil/dynamic-haproxy"
+      org.opencontainers.image.source="https://github.com/timveil-cockroach/dynamic-haproxy"
 
 # Switch to root user to install packages
 USER root
